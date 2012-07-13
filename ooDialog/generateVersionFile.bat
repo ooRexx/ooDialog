@@ -45,8 +45,6 @@ REM    package was created.  If not a svn directory, and no ooDialog.ver.incl
 REM    file, simply copy ooDialog.ver to ooDialog.ver.incl.
 REM - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-echo In generateVersionFile.bat %cd%
-
 REM  First parse ooDialog.ver to get the existing version numbers.
 for /F "eol=# delims== tokens=1,2,3*" %%i in (ooDialog.ver) do (
  if %%i == OOD_MAJOR set MAJOR_NUM=%%j
@@ -58,7 +56,6 @@ for /F "eol=# delims== tokens=1,2,3*" %%i in (ooDialog.ver) do (
 set SVN_REV=NONE
 
 for /F "usebackq tokens=1,2,3,4*" %%i in (`svn info`) do if (%%i) == (Revision:) set SVN_REV=%%j
-echo SVN_REV %SVN_REV%
 
 if %SVN_REV% == "NONE" goto NOSVN
 
