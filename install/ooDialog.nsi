@@ -44,7 +44,7 @@
  *  Run as:
  *    makensis /DVERSION=x.x.x.x /DSHORTVERSION=x.x.x /DROOTDIR=yyy /DOUTDIR=xxx /DCPU=zzz /DDEBUG ooDialog.nsi
  *  eg
- *    makensis /DVERSION=4.2.0.6367 /DSHORTVERSION=4.2.0 /DROOTDIR=C:\work\wc\ooDialog\trunk
+ *    makensis /DVERSION=4.1.0.6367 /DSHORTVERSION=4.1.0 /DROOTDIR=C:\work\wc\ooDialog\trunk
  *             /DOUTDIR=C:\work\wc\ooDialog\trunk\Win32Rel /DCPU=x86_32 /DDEBUGPKG=-debug ooDialog.nsi
  *
  *  Note:
@@ -147,38 +147,35 @@ Section  doInstall
   ; Install the files
   SetOutPath "$INSTDIR"
 
-    DetailPrint "********** ooDialog 4.2.0 Framework **********"
+    DetailPrint "********** ooDialog 4.1.0 Framework **********"
     File "${BinDir}\oodialog.dll"
     File "${BinDir}\ooDialog.cls"
     File "${BinDir}\oodPlain.cls"
     File "${BinDir}\oodWin32.cls"
     DetailPrint ""
 
-    DetailPrint "********** ooDialog 4.2.0 ooRexxTry **********"
+    DetailPrint "********** ooDialog 4.1.0 ooRexxTry **********"
     File "${ExamplesDir}\ooRexxTry\ooRexxTry.rex"
     CreateShortCut "${SMooRexxFolder}\Try Rexx (GUI).lnk" "$INSTDIR\rexx.exe" '"$INSTDIR\ooRexxTry.rex"' "$INSTDIR\rexx.exe"
     DetailPrint ""
 
-    DetailPrint "********** ooDialog 4.2.0 Documentation **********"
+    DetailPrint "********** ooDialog 4.1.0 Documentation **********"
     ; Set the installation directory:
     SetOutPath $INSTDIR\doc
     ; Add the files ...
     File "${ROOTDIR}\doc\oodialog.pdf"
-    File "${ROOTDIR}\doc\oodguide.pdf"
     File "${ExamplesDir}\ooRexxTry\doc\ooRexxTry.pdf"
 
     CreateShortCut  "${SMooRexxFolder}\Documentation\ooDialog Reference.lnk" "$INSTDIR\doc\oodialog.pdf" "" "$INSTDIR\doc\oodialog.pdf" 0
-    CreateShortCut  "${SMooRexxFolder}\Documentation\ooDialog User Guide.lnk" "$INSTDIR\doc\oodguide.pdf" "" "$INSTDIR\doc\oodguide.pdf" 0
     CreateShortCut  "${SMooRexxFolder}\Documentation\ooRexxTry Reference.lnk" "$INSTDIR\doc\ooRexxTry.pdf" "" "$INSTDIR\doc\ooRexxTry.pdf" 0
     DetailPrint ""
 
-    DetailPrint "********** ooDialog 4.2.0 Samples **********"
+    DetailPrint "********** ooDialog 4.1.0 Samples **********"
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog
     ; Add the files ...
     File "${SrcDir}\oodialog.ico"
     File "${ExamplesDir}\*.rex"
-    File "${ExamplesDir}\*.h"
     File "${ExamplesDir}\*.inp"
     File "${ExamplesDir}\*.ico"
 
@@ -186,14 +183,6 @@ Section  doInstall
     SetOutPath $INSTDIR\samples\oodialog\bmp
     ; Add the files ...
     File "${ExamplesDir}\bmp\*.bmp"
-
-    ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\controls
-    ; Add the files ...
-    File "${ExamplesDir}\controls\*.rex"
-    File "${ExamplesDir}\controls\*.rc"
-    File "${ExamplesDir}\controls\*.h"
-    File "${ExamplesDir}\controls\*.txt"
 
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\examples
@@ -207,23 +196,6 @@ Section  doInstall
     File "${ExamplesDir}\examples\resources\*.bmp"
     File "${ExamplesDir}\examples\resources\*.h"
     File "${ExamplesDir}\examples\resources\*.rc"
-
-    ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\menus
-    ; Add the files ...
-    File "${ExamplesDir}\menus\*.rex"
-    File "${ExamplesDir}\menus\*.h"
-    File "${ExamplesDir}\menus\*.bmp"
-    File "${ExamplesDir}\menus\*.rc"
-
-    ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\mouse
-    ; Add the files ...
-    File "${ExamplesDir}\mouse\*.rex"
-    File "${ExamplesDir}\mouse\*.h"
-    File "${ExamplesDir}\mouse\*.rc"
-    File "${ExamplesDir}\mouse\*.cur"
-    File "${ExamplesDir}\mouse\*.txt"
 
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\oleinfo
@@ -241,31 +213,10 @@ Section  doInstall
     ; Add the files ...
     File "${ExamplesDir}\ooRexxTry\doc\ooRexxTry.pdf"
 
-    SetOutPath $INSTDIR\samples\oodialog\propertySheet.tabs
-    ; Add the files ...
-    File "${ExamplesDir}\propertySheet.tabs\*.cls"
-    File "${ExamplesDir}\propertySheet.tabs\oodListViews.rex"
-    File "${ExamplesDir}\propertySheet.tabs\PropertySheetDemo.rex"
-    File "${ExamplesDir}\propertySheet.tabs\TabDemo.rex"
-    ; File "${ExamplesDir}\propertySheet.tabs\TabOwnerDemo.rex"   ; Do not expose this example yet
-    File "${ExamplesDir}\propertySheet.tabs\ticketWizard.rex"
-    File "${ExamplesDir}\propertySheet.tabs\UserTabDemo.rex"
-
-
-    SetOutPath $INSTDIR\samples\oodialog\propertySheet.tabs\rc
-    ; Add the files ...
-    File "${ExamplesDir}\propertySheet.tabs\rc\oodListViews*"
-    File "${ExamplesDir}\propertySheet.tabs\rc\PropertySheetDemo*"
-    ; File "${ExamplesDir}\propertySheet.tabs\rc\TabOwnerDemo*"   ; Do not expose this example yet
-    File "${ExamplesDir}\propertySheet.tabs\rc\ticketWizard*"
-    File "${ExamplesDir}\propertySheet.tabs\rc\UserTabDemo.h"
-    ; File "${ExamplesDir}\propertySheet.tabs\rc\UserTabDemo.rc"  ; Do not included in distribution, maybe in the future.
-
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\rc
     ; Add the files ...
     File "${ExamplesDir}\rc\*.rc"
-    File "${ExamplesDir}\rc\*.h"
 
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\res
@@ -273,17 +224,8 @@ Section  doInstall
     File "${ExamplesDir}\res\*.dll"
 
     ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\simple
-    ; Add the files ...
-    File "${ExamplesDir}\simple\*.h"
-    File "${ExamplesDir}\simple\*.rc"
-    File "${ExamplesDir}\simple\*.rex"
-    File "${ExamplesDir}\simple\*.txt"
-
-    ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\sysinfo
     ; Add the files ...
-    File "${ExamplesDir}\sysinfo\*.h"
     File "${ExamplesDir}\sysinfo\*.rex"
     File "${ExamplesDir}\sysinfo\*.rc"
 
@@ -293,24 +235,24 @@ Section  doInstall
     File "${BinDir}\ooDialog.cls"
     File "${BinDir}\oodWin32.cls"
     File "${BinDir}\oodPlain.cls"
-    File "${SrcDir}\0_READ_ME_FIRST.txt"
-    File "${SrcDir}\build_ooDialog_cls.rex"
-    File "${SrcDir}\AnimatedButton.cls"
-    File "${SrcDir}\BaseDialog.cls"
-    File "${SrcDir}\CategoryDialog.cls"
-    File "${SrcDir}\ControlDialog.cls"
-    File "${SrcDir}\DeprecatedClasses.cls"
-    File "${SrcDir}\DialogControls.cls"
-    File "${SrcDir}\DialogExtensions.cls"
-    File "${SrcDir}\DynamicDialog.cls"
-    File "${SrcDir}\EventNotification.cls"
-    File "${SrcDir}\Menu.cls"
-    File "${SrcDir}\PlainBaseDialog.cls"
-    File "${SrcDir}\PropertySheet.cls"
-    File "${SrcDir}\RcDialog.cls"
-    File "${SrcDir}\ResDialog.cls"
-    File "${SrcDir}\UserDialog.cls"
-    File "${SrcDir}\UtilityClasses.cls"
+    File "${SrcDir}\advctrl.cls"
+    File "${SrcDir}\anibuttn.cls"
+    File "${SrcDir}\basedlg.cls"
+    File "${SrcDir}\build.rex"
+    File "${SrcDir}\catdlg.cls"
+    File "${SrcDir}\dialog.cls"
+    File "${SrcDir}\dlgext.cls"
+    File "${SrcDir}\dyndlg.cls"
+    File "${SrcDir}\makedll.bat"
+    File "${SrcDir}\msgext.cls"
+    File "${SrcDir}\oodutils.cls"
+    File "${SrcDir}\plbdlg.cls"
+    File "${SrcDir}\pludlg.cls"
+    File "${SrcDir}\propsht.cls"
+    File "${SrcDir}\resdlg.cls"
+    File "${SrcDir}\stddlg.cls"
+    File "${SrcDir}\stdext.cls"
+    File "${SrcDir}\userdlg.cls"
 
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\tutorial
@@ -318,128 +260,6 @@ Section  doInstall
     File "${ExamplesDir}\tutorial\*.rex"
     File "${ExamplesDir}\tutorial\*.bmp"
     File "${ExamplesDir}\tutorial\*.rc"
-    File "${ExamplesDir}\tutorial\*.h"
-
-    ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\userGuide
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\*.txt"
-
-    ; Set the installation directory:
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise02
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise02\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise03
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise03\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise04
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise04\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise04\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise04\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise05
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise05\res
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\res\res.mak"
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\res\ProductView.dll"
-    File "${ExamplesDir}\userGuide\exercises\Exercise05\res\ProductIcon.bmp"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Customer
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Customer\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Customer\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Customer\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Customer\bmp
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Customer\bmp\*.ico"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Customer\bmp\*.bmp"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Order
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Order\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Order\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Order\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Order\bmp
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Order\bmp\*.ico"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Order\bmp\*.bmp"
-
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\OrderMgr
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\OrderMgr\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\OrderMgr\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\OrderMgr\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Product
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\*.rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Exercise06\Product\res
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\res\*.ico"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\res\*.bmp"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\res\*.dll"
-    File "${ExamplesDir}\userGuide\exercises\Exercise06\Product\res\res.mak"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Samples
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Samples\ReadMe.txt"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Samples\DlgData
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Samples\DlgData\*.h"
-    File "${ExamplesDir}\userGuide\exercises\Samples\DlgData\*.rc"
-    File "${ExamplesDir}\userGuide\exercises\Samples\DlgData\*rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Samples\DlgData\res
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Samples\DlgData\res\res.mak"
-    File "${ExamplesDir}\userGuide\exercises\Samples\DlgData\res\ASimpleDialog.dll"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Samples\Popups
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Samples\Popups\*rex"
-
-    ; Set output path to the installation directory.
-    SetOutPath $INSTDIR\samples\oodialog\userGuide\exercises\Support
-    ; Add the files ...
-    File "${ExamplesDir}\userGuide\exercises\Support\*.cls"
 
     ; Set the installation directory:
     SetOutPath $INSTDIR\samples\oodialog\wav
@@ -457,7 +277,7 @@ Section  doInstall
 
 
     ; Create start menu shortcuts
-    DetailPrint "********** ooDialog 4.2.0 Start Menu Shortcuts **********"
+    DetailPrint "********** ooDialog 4.1.0 Start Menu Shortcuts **********"
 
     CreateShortCut  "${SMooRexxFolder}\${REXXSHORTNAME} Samples\Display Event Log.lnk" "$INSTDIR\rexxpaws.exe" '"$INSTDIR\samples\oodialog\winsystem\eventlog.rex"' "$INSTDIR\rexx.exe"
     CreateShortCut  "${SMooRexxFolder}\${REXXSHORTNAME} Samples\Windows Manager.lnk" "$INSTDIR\rexxhide.exe" '"$INSTDIR\samples\oodialog\winsystem\usewmgr.rex"' "$INSTDIR\rexx.exe"
@@ -480,10 +300,6 @@ SectionEnd
  *
  * Called by the installer before any page is shown.  We use it to ensure
  * ooRexx is installed and the correct version level.
- *
- * ooRexx needs to be at least 4.1.0.  Since 4.1.0 was the first version where
- * the UninstallVersion was used, we only need to check if that registry entry
- * is the empty string or not.
  */
 Function .onInit
 
@@ -576,7 +392,7 @@ Function DetermineRexxVersion
   StrCpy $ooRexxVersion "$R2.$R3.$R4.$R5"
 
   ${If} $R2 >= 4
-  ${AndIf} $R3 >= 1
+  ${AndIf} $R3 >= 0
     StrCpy $isMinimumRequiredRexx "true"
   ${Else}
     StrCpy $isMinimumRequiredRexx "false"
