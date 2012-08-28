@@ -35,35 +35,43 @@
 /* SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.               */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-/****************************************************************************
-
-ootree.rc
-
-produced by IBM Object REXX Resource Workshop
-
-*****************************************************************************/
 
 #include <windows.h>
+#include <winuser.h>
+#include <commctrl.h>
+#include "oodtree.h"
 
-#define IDD_TREE_DLG    100
-#define IDC_PB_NEW      110
-#define IDC_PB_DELETE   111
-#define IDC_PB_EXP_ALL  112
-#define IDC_PB_COL_ALL  113
-#define IDC_PB_INFO     114
-#define IDC_TREE        120
 
-IDD_TREE_DLG DIALOG 40, 60, 266, 302
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
-CAPTION "Contents"
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+IDD_TREE_DLG DIALOG 40, 60, 274, 311
+STYLE DS_MODALFRAME | DS_SETFONT | WS_CAPTION | WS_GROUP | WS_MAXIMIZEBOX | WS_POPUP | WS_SYSMENU
+CAPTION "Crazy Sam's Emporium - Inventory"
 FONT 8, "MS Sans Serif"
 {
- PUSHBUTTON "New", IDC_PB_NEW, 10, 249, 50, 14, WS_GROUP | WS_TABSTOP
- PUSHBUTTON "Delete", IDC_PB_DELETE, 72, 249, 50, 14
- PUSHBUTTON "Cancel", IDCANCEL, 141, 249, 50, 14
- PUSHBUTTON "Help", IDHELP, 203, 249, 50, 14
- PUSHBUTTON "Expand All", IDC_PB_EXP_ALL, 11, 276, 50, 14
- PUSHBUTTON "Collapse All", IDC_PB_COL_ALL, 72, 276, 50, 14
- PUSHBUTTON "Info", IDC_PB_INFO, 141, 276, 50, 14
- CONTROL "Tree", IDC_TREE, "SysTreeView32", TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | TVS_EDITLABELS | TVS_SHOWSELALWAYS | WS_CHILD | WS_VISIBLE | WS_BORDER, 4, 8, 253, 231
+    CONTROL         "Tree", IDC_TREE, WC_TREEVIEW, WS_BORDER | TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | TVS_EDITLABELS | TVS_SHOWSELALWAYS, 10, 10, 254, 231
+    PUSHBUTTON      "New Item", IDC_PB_NEW, 10, 250, 50, 14, WS_GROUP
+    PUSHBUTTON      "Delete Item", IDC_PB_DELETE, 10, 268, 50, 14
+    PUSHBUTTON      "Item Info", IDC_PB_INFO, 10, 287, 50, 14
+    PUSHBUTTON      "Expand All", IDC_PB_EXP_ALL, 79, 268, 50, 14
+    PUSHBUTTON      "Collapse All", IDC_PB_COL_ALL, 79, 287, 50, 14
+    PUSHBUTTON      "Help", IDHELP, 214, 268, 50, 14
+    PUSHBUTTON      "Close", IDCANCEL, 214, 287, 50, 14
 }
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+IDD_ADD_TREE_ITEM DIALOG 0, 0, 209, 91
+STYLE DS_3DLOOK | DS_CENTER | DS_MODALFRAME | DS_SHELLFONT | WS_CAPTION | WS_VISIBLE | WS_POPUP | WS_SYSMENU
+CAPTION "Add New Item"
+FONT 8, "MS Sans Serif"
+{
+    LTEXT           "Name:", IDC_STATIC, 10, 13, 20, 8, SS_LEFT, WS_EX_RIGHT
+    EDITTEXT        IDC_EDIT_NAME, 34, 11, 106, 14, ES_AUTOHSCROLL
+    GROUPBOX        "Add new item as:", IDC_STATIC, 15, 32, 123, 49
+    AUTORADIOBUTTON "Sibling", IDC_RB_SIBLING, 23, 46, 32, 10, WS_TABSTOP
+    AUTORADIOBUTTON "Child", IDC_RB_CHILD, 23, 63, 32, 10, WS_TABSTOP
+    AUTOCHECKBOX    "Folder", IDC_CHK_FOLDER, 85, 46, 41, 10
+    DEFPUSHBUTTON   "OK", IDOK, 149, 47, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 149, 67, 50, 14
+}
+
+
