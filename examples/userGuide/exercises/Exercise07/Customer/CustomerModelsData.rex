@@ -235,23 +235,17 @@
 
   /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
   ::METHOD init PUBLIC
-    expose fileName records
+    expose fileName numRecords
     fileName = "Customer\CustomerFile.txt"
     columns = 5			-- colums in the Customer "table"
-    records = self~init:super(fileName, columns)
-    say "CustomerData-init-01: records:" records
-    if records > 0 then do
+    numRecords = self~init:super(fileName, columns)
+    say "CustomerData-init-01: numRecords:" numRecords
+    if numRecords > 0 then do
       say "CustomerData-init-02: Array is:"
       say self~fileArray~tostring
     end
     return self
 
-
-  /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-  --::METHOD getAll PUBLIC
-  --  expose records
-  --  say "CustomerData-getAll-01."
-  --  return records
 
 /*============================================================================*/
 
