@@ -65,11 +65,6 @@
     in ooRexx 4.0.0, including the .Image, .Imagelist classes, and the
     setImageList() method of the button class.
 
-    - columnClickListView.rex
-
-    An example program that shows how to determine which row and which
-    column in a list view control the user has clicked on.
-
     - useTools.rex
 
     This example program shows how to use a dialog that is an "owned"
