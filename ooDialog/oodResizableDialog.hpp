@@ -41,7 +41,8 @@
 #define DEFAULT_RESIZABLE_CONTROLS         20
 #define IDC_DEFAULT_PINTO_WINDOW           0
 #define PIN_TYPE_SHORT_LIST                "proportional, or stationary"
-#define PIN_TYPE_LIST                      "myLeft, myTop, proportional, or stationary"
+#define PIN_TYPE_RIGHT_LIST                "myLeft, proportional, or stationary"
+#define PIN_TYPE_BOTTOM_LIST               "myTop, proportional, or stationary"
 #define PINNED_EDGE_LIST                   "left, top, right, bottom, xCenter, or yCenter"
 
 
