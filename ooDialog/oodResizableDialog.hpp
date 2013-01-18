@@ -47,7 +47,10 @@
 
 
 extern LRESULT CALLBACK RexxResizableDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+extern LRESULT          initializeResizableDialog(HWND hDlg, RexxThreadContext *c, pCPlainBaseDialog pcpbd);
 extern bool             allocateResizeInfo(RexxMethodContext *c, pCPlainBaseDialog pcpbd, RexxBufferObject cselfBuffer);
+extern MsgReplyType     handleResizing(HWND hDlg, uint32_t uMsg, WPARAM wParam, LPARAM lParam, pCPlainBaseDialog pcpbd);
+extern BOOL             resizeAndPosition(pCPlainBaseDialog pcpbd, HWND hDlg, long cx, long cy);
 
 extern BOOL CALLBACK    InitializeAllControlsProc(HWND hCtrl, LPARAM lParam);
 
