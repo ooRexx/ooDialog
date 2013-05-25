@@ -68,11 +68,30 @@
 
 
   /*----------------------------------------------------------------------------
-    init - initialises the dialog
+    init - initialises the dialog - not used.
     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+  ::method init
+    say "Component-init-01."
+    
   ::METHOD saySomething
     say "Component-saySomething: Hi there!."
     return .true
+  /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
+  
+  /*----------------------------------------------------------------------------
+    Event Management
+    --------------------------------------------------------------------------*/
+    
+  /*----------------------------------------------------------------------------
+    registerInterest 
+    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+  ::METHOD registerInterest
+    use strict arg eventName, interestedObject 
+    eventMgr = .local~my.EventMgr
+    say "Component~registerInterest-01: event =" eventName||"; object =" interestedObject
+    r = eventMgr~registerInterest(eventName,interestedObject)
+    return r
   /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
@@ -81,10 +100,20 @@
     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
   ::METHOD triggerEvent
     use arg eventName 
-    say "Component~triggerEvent-01: event =" eventName
+    eventMgr = .local~my.EventMgr
+    say "Component-triggerEvent-01: event =" eventName||"; r =" r 
+    r = eventMgr~triggerEvent(eventName)  -- if r = 0 then no-one's registered.
   /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-    
+  /*----------------------------------------------------------------------------
+    deRegisterInterest 
+    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+  ::METHOD deRegisterInterest
+    use arg eventName, uninterestedObject 
+    eventMgr = .local~my.EventMgr
+    say "Component-deRegisterIntrest-01: event =" eventName||"; object =" uninterestedObject||" r =" r 
+    r = eventMgr~deregisterInterest(eventName, uninterestedObject)  -- if r = 0 then no-one's registered.
+  /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */    
       
 /*============================================================================*/
     

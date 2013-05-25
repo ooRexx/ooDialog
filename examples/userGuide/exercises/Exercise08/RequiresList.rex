@@ -55,15 +55,18 @@
 
 /*//////////////////////////////////////////////////////////////////////////////
   ==============================================================================
-  RequiresList							  v01-00 16Sep12
+  RequiresList							  v01-01 25May13
   ----
   The list of files containing classes invoked by the ObjectMgr
 
   Changes:
   v01-00 16Sep12: First version.
          11Jan13: Commented-out 'say' instruction.
+  v01-01 25May13: Changed ::REQUIRES for Person is folder Person2 which uses
+                  new mixins introduced in Ex08.
 
   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = */
+
 --say "RequiresList-01."
 ::REQUIRES "Customer\CustomerView.rex"
 ::REQUIRES "Customer\CustomerModelsData.rex"
@@ -77,7 +80,7 @@
 ::REQUIRES "..\Extras\Wow4\WowView.rex"
 ::REQUIRES "..\Extras\Wow4\WowModel.rex"
 ::REQUIRES "..\Extras\Wow4\WowData.rex"
-::REQUIRES "..\Extras\Person\PersonView.rex"
-::REQUIRES "..\Extras\Person\PersonModelData.rex"
+::REQUIRES "..\Extras\Person2\PersonView.rex"
+::REQUIRES "..\Extras\Person2\PersonModelData.rex"
 /*============================================================================*/
 
