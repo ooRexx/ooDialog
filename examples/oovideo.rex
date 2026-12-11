@@ -47,7 +47,7 @@
  * variable holding this value has been callously abbreviated to 'sd' which
  * stands for source directory.
  *
-/****************************************************************************/
+ ****************************************************************************/
 
   srcDir = locate()
 
